@@ -1,6 +1,6 @@
 # Build report: Nvidia DCF valuation
 
-Built locally on November 27, 2026. Not published to GitHub. Nothing in this repo has been posted anywhere.
+Built locally on November 27, 2026. Published at github.com/jwavalosq/dcf-valuation-nvidia, story site https://jwavalosq.github.io/dcf-valuation-nvidia/
 
 ## Headline result
 
