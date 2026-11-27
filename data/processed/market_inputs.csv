@@ -1,0 +1,11 @@
+input,value,unit,as_of,source
+valuation_date,2026-11-25,date,2026-11-25,"Last trading day before Thanksgiving, Nov 26, 2026"
+share_price_close,149.3,USD per share,2026-11-25,"Finnhub and MarketBeat, NVDA close Nov 25, 2026"
+shares_outstanding_for_market_cap,24304,millions,2026-01-25,"FY2026 10-K cover, shares issued and outstanding Jan 25, 2026"
+risk_free_rate_10y_treasury,0.0485,decimal,2026-11-25,"US Treasury daily par yield curve, 10 year, Nov 25, 2026"
+beta_5y,2.25,decimal,2026-11-25,"stockanalysis.com NVDA statistics, Beta (5Y) 2.25"
+beta_1y_finnhub,2.41,decimal,2026-11-25,"Finnhub NVDA data, beta 2.41, shown for comparison only"
+equity_risk_premium_assumption,0.05,decimal,2026-11-25,"Assumption, stated in BUILD_REPORT.md, not a market quote"
+pre_tax_cost_of_debt_assumption,0.05,decimal,2026-11-25,"Assumption, risk free rate plus a small spread, rounded"
+tax_rate_assumption,0.16,decimal,2026-11-25,"Assumption, near FY2026 effective rate 15.1 percent"
+terminal_growth_rate,0.025,decimal,2026-11-25,"Assumption, long run nominal growth, stated in BUILD_REPORT.md"

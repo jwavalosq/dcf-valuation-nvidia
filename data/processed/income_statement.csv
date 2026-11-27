@@ -1,0 +1,6 @@
+fiscal_year,fiscal_year_end,revenue,cost_of_revenue,gross_profit,research_and_development,sales_general_and_administrative,acquisition_termination_cost,operating_income,other_income_net,income_before_income_tax,income_tax_expense,net_income,source,filing
+FY2022,2022-01-30,26914,9439,17475,5268,2166,0,10041,-100,9941,189,9752,"SEC EDGAR company facts, CIK 1045810",10-K filed 2023-02-24
+FY2023,2023-01-29,26974,11618,15356,7339,2440,1353,4224,-43,4181,-187,4368,"SEC EDGAR company facts, CIK 1045810; FY2024 10-K cash flow statement, acquisition termination cost 1,353",10-K filed 2023-02-24
+FY2024,2024-01-28,60922,16621,44301,8675,2654,0,32972,846,33818,4058,29760,"SEC EDGAR company facts, CIK 1045810",10-K filed 2024-02-21
+FY2025,2025-01-26,130497,32639,97858,12914,3491,0,81453,2573,84026,11146,72880,"SEC EDGAR company facts, CIK 1045810",10-K filed 2025-02-26
+FY2026,2026-01-25,215938,62475,153463,18497,4579,0,130387,11063,141450,21383,120067,"SEC EDGAR company facts, CIK 1045810",10-K filed 2026-02-25

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nvidia: what is one share worth on its own cash?</title>
+<style>
+body { font-family: Georgia, serif; line-height: 1.6; color: #1a1a1a; max-width: 860px; margin: 0 auto; padding: 24px; background: #fdfdf8; }
+h1 { font-size: 2.1em; line-height: 1.2; color: #076547; }
+h2 { color: #076547; border-bottom: 2px solid #076547; padding-bottom: 6px; margin-top: 42px; }
+h3 { color: #2e5f8a; }
+figure { margin: 24px 0; }
+img { max-width: 100%; height: auto; border: 1px solid #ccc; }
+figcaption { font-size: 0.9em; color: #555; margin-top: 6px; }
+table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 0.95em; }
+th, td { border-collapse: collapse; border: 1px solid #bbb; padding: 8px; text-align: left; }
+th { background: #076547; color: white; }
+.lead { font-size: 1.15em; }
+.answer { background: #e8f5ee; border-left: 4px solid #076547; padding: 14px; }
+.limites { background: #fff3e0; border-left: 4px solid #b3402e; padding: 14px; }
+nav a { margin-right: 14px; color: #076547; }
+</style>
+</head>
+<body>
+<nav><a href="#pregunta">The question</a><a href="#historia">History</a><a href="#motores">Drivers</a><a href="#caja">Cash flow</a><a href="#wacc">WACC</a><a href="#dcf">DCF</a><a href="#sensibilidad">Sensitivity</a></nav>
+<h1>Nvidia: what is one share worth on its own cash?</h1>
+<p class="lead">I am Jesus Avalos. I wanted to answer one question with real numbers: what is one Nvidia share worth if I value the whole company on the cash it can generate? I built this from Nvidia's own 10-K filings, fiscal 2022 to fiscal 2026, and I show every step, so you can check my work and change my assumptions to see how the answer moves.</p>
+<p class="answer"><strong>The answer, in one line:</strong> enterprise value about $1,364,120 million, equity value about $1,415,264 million, implied share price about $58.23, against a market close of $149.30 on November 25, 2026. The model price is 61.0 percent below the market price. That gap is the finding, not a mistake to hide, and chapter 6 measures it.</p>
+<p><strong>This is a learning portfolio project. It is not investment advice.</strong> Do not buy or sell Nvidia on the basis of this model. Nvidia's fiscal year ends in late January, so fiscal 2026 ended on January 25, 2026. The valuation date is November 25, 2026, the last trading day before Thanksgiving.</p>
+
+<h2 id="pregunta">The question, and why it matters</h2>
+<p>Nvidia is the company behind the AI boom. Its revenue went from $26,914 million in fiscal 2022 to $215,938 million in fiscal 2026, about 8 times bigger in four years. The market price on November 25, 2026 was $149.30 a share, after a fall of almost 39 percent from the 52 week high of $243.37. A price that moves that fast asks for a check: what would the company have to earn, and at what discount rate, for the price to make sense? A discounted cash flow, a DCF, is the standard way analysts answer that. You forecast the cash the business will generate, shrink each future year back to today at a discount rate, and divide what is left by the number of shares.</p>
+
+<h2 id="historia">1. The history in its own 10-K filings</h2>
+<p>I pulled Nvidia's filings from SEC EDGAR, the public database of the US Securities and Exchange Commission, for CIK 1045810. Every tie in the filings checks out exactly in my files: revenue less cost of revenue equals gross profit, the balance sheet balances every year, and free cash flow equals operating cash flow less capital spending every year.</p>
+<table>
+<tr><th>Fiscal year</th><th>Revenue ($m)</th><th>Revenue growth</th><th>Operating margin</th><th>Net income ($m)</th></tr>
+<tr><td>FY2022, ended Jan 30, 2022</td><td>26,914</td><td>-</td><td>37.3%</td><td>9,752</td></tr>
+<tr><td>FY2023, ended Jan 29, 2023</td><td>26,974</td><td>0.2%</td><td>15.7%</td><td>4,368</td></tr>
+<tr><td>FY2024, ended Jan 28, 2024</td><td>60,922</td><td>125.9%</td><td>54.1%</td><td>29,760</td></tr>
+<tr><td>FY2025, ended Jan 26, 2025</td><td>130,497</td><td>114.2%</td><td>62.4%</td><td>72,880</td></tr>
+<tr><td>FY2026, ended Jan 25, 2026</td><td>215,938</td><td>65.5%</td><td>60.4%</td><td>120,067</td></tr>
+</table>
+<figure><img src="charts/01_revenue_by_year.png" alt="Nvidia revenue by year, FY2022 to FY2026"><figcaption>Revenue, FY2022 to FY2026, from the 10-K filings. The growth was not smooth: almost flat in FY2023, then a step change.</figcaption></figure>
+<p>Four year compound growth, fiscal 2022 to fiscal 2026, was 68.3 percent a year. Fiscal 2023 is the odd year, and the filings show why: revenue stalled, research spending kept rising, and there was a $1,353 million acquisition termination cost in operating expenses. The effective tax rate is low by the standards of a big US company: 1.9 percent in fiscal 2022, a tax benefit in fiscal 2023, then 12.0, 13.3, and 15.1 percent. I use 16 percent in the forecast, close to the fiscal 2026 rate.</p>
+
+<h2 id="motores">2. What drives the revenue, and what drives the margin</h2>
+<p>Data Center was 39.4 percent of revenue in fiscal 2022 and 89.7 percent in fiscal 2026, $193,737 million of $215,938 million. Gaming went the other way, from 46.3 percent to 7.4 percent, even though Gaming revenue itself grew from $12,462 million to $16,042 million. The company did not shrink Gaming. Data Center just grew past it.</p>
+<figure><img src="charts/02_revenue_by_market.png" alt="Nvidia revenue by market, stacked"><figcaption>Revenue by market, FY2022 to FY2026. Data Center takes over the chart.</figcaption></figure>
+<p>By segment, Compute and Networking was $193,479 million in fiscal 2026, 89.6 percent of revenue, and Graphics was $22,459 million. On margins, cost of revenue fell from 43.1 percent of revenue in fiscal 2023 to 28.9 percent in fiscal 2026, which is most of the gross margin story. Research is the second driver: Nvidia spent $18,497 million on research in fiscal 2026, more than three times the fiscal 2022 figure, but as a share of revenue it fell from 27.2 percent in fiscal 2023 to 8.6 percent in fiscal 2026, because revenue grew faster. That is operating leverage, and it is also a warning: if Data Center growth slows, the leverage works in reverse.</p>
+<figure><img src="charts/03_margins.png" alt="Nvidia gross, operating, and net margins"><figcaption>Gross, operating, and net margins. The fiscal 2023 dip, then a step change to margins above 60 percent.</figcaption></figure>
+
+<h2 id="caja">3. Building free cash flow, the number the whole valuation rests on</h2>
+<p>A DCF values cash, not accounting profit. Free cash flow here is operating cash flow less purchases of property and equipment and intangible assets, exactly as the 10-K labels that line. It was $8,132 million in fiscal 2022, fell to $3,808 million in fiscal 2023, then rose to $27,021 million, $60,853 million, and $96,676 million in fiscal 2026, which is 44.8 percent of revenue. Operating cash flow did most of the work: it reached $102,718 million in fiscal 2026, while capital spending was only $6,042 million, 2.8 percent of revenue. Nvidia is not a capital heavy business in the way a factory company is.</p>
+<figure><img src="charts/04_cash_flow.png" alt="Nvidia operating cash flow, capex, and free cash flow"><figcaption>Operating cash flow, capital spending, and free cash flow, FY2022 to FY2026.</figcaption></figure>
+<p>The drag on cash is working capital: receivables and inventories grew with Data Center sales, so operating working capital rose by $13,016 million in fiscal 2026 alone. As a share of revenue it sat at 14.7, 14.5, and 14.8 percent in fiscal 2024 to fiscal 2026. That stability is why the forecast uses 14.7 percent.</p>
+
+<h2 id="wacc">4. WACC, the discount rate, built from CAPM</h2>
+<p>A dollar in five years is worth less than a dollar today, and a risky dollar is worth less than a safe one. The WACC is the rate I use to shrink future cash flows back to today. Cost of equity comes from CAPM: 4.85 percent risk free, the 10 year Treasury yield on November 25, 2026, plus a beta of 2.25 times a 5 percent equity risk premium, which gives 16.10 percent. Nvidia's market value of equity is about $3,629 billion at the November 25, 2026 close, while its debt, including operating leases, is about $11,412 million. Debt is 0.31 percent of total capital, so the after-tax cost of debt, 4.20 percent, barely moves the answer. WACC is 16.06 percent. The honest point is that the beta does all the work: a beta of 2.25 says Nvidia moves more than twice as much as the market, so shareholders demand a high return, so future cash flows are discounted hard.</p>
+
+<h2 id="dcf">5. The DCF: forecast cash, discount it, bridge to one share</h2>
+<p>The forecast has revenue growing from $215,938 million in fiscal 2026 to $520,112 million in fiscal 2031, with growth fading from 35 percent to 8 percent and the operating margin fading from 58 percent to 54 percent. Free cash flow grows from $126,686 million in fiscal 2027 to $222,458 million in fiscal 2031.</p>
+<figure><img src="charts/05_revenue_forecast.png" alt="Nvidia revenue forecast, FY2027 to FY2031"><figcaption>Revenue forecast, fiscal 2027 to fiscal 2031. Growth fades, by assumption.</figcaption></figure>
+<figure><img src="charts/06_fcf_forecast.png" alt="Nvidia forecast free cash flow, FY2027 to FY2031"><figcaption>Forecast free cash flow, fiscal 2027 to fiscal 2031.</figcaption></figure>
+<table>
+<tr><th>Item</th><th>$ millions</th></tr>
+<tr><td>Present value of forecast free cash flow, FY2027 to FY2031</td><td>565,828</td></tr>
+<tr><td>Terminal value, at 2.5% terminal growth</td><td>1,681,222</td></tr>
+<tr><td>Present value of terminal value</td><td>798,292</td></tr>
+<tr><td>Enterprise value</td><td>1,364,120</td></tr>
+<tr><td>Add net cash</td><td>51,144</td></tr>
+<tr><td>Equity value</td><td>1,415,264</td></tr>
+<tr><td>Shares outstanding (millions)</td><td>24,304</td></tr>
+<tr><td><strong>Implied share price</strong></td><td><strong>$58.23</strong></td></tr>
+<tr><td>Market close, November 25, 2026</td><td>$149.30</td></tr>
+</table>
+<p>The terminal value is 58.5 percent of the enterprise value. That means most of the answer comes from the assumption about growth after fiscal 2031, not from the five forecast years. That is normal for a DCF, and it is why the next chapter exists.</p>
+
+<h2 id="sensibilidad">6. Sensitivity: what would change the answer</h2>
+<p>Three things would change the answer. First, WACC: at terminal growth of 2.5 percent, the implied price is $107.17 at a 10 percent WACC, $58.23 at 16.06 percent, and $44.75 at 20 percent. Second, the exit multiple: at the base WACC, a 10 times fiscal 2031 EBITDA exit gives $81.58, 20 times gives $137.77, and 30 times gives $193.96. Third, terminal growth itself barely matters, moving the price by about $5 across the whole 1.5 to 3.5 percent range at the base WACC.</p>
+<figure><img src="charts/07_sensitivity_heatmap.png" alt="Implied share price, WACC vs terminal growth"><figcaption>Implied share price by WACC and terminal growth. WACC moves the price by tens of dollars. Terminal growth moves it by a few.</figcaption></figure>
+<figure><img src="charts/08_price_vs_wacc.png" alt="Implied share price vs WACC, with the market price"><figcaption>Implied price against WACC, with the market price of $149.30. The market price implies a WACC of about 7.92 percent on my cash flows.</figcaption></figure>
+<p>The market price of $149.30 implies a WACC of about 7.92 percent on my cash flows. I am not saying the market is wrong. I am saying my model, with a 5 year beta of 2.25 and a 5 percent equity risk premium, cannot reach the market price, and anyone who wants to defend $149.30 has to defend either a much lower discount rate or much higher cash flows than the ones in chapter 5.</p>
+
+<div class="limites">
+<h3>The honest limits, read this before you quote a price</h3>
+<p>This is a model, not a prediction. The implied price of $58.23 depends entirely on the assumptions on the Inputs sheet of the Excel model, and this chapter shows how far it moves when they change. The valuation date is November 25, 2026. Fiscal 2027 quarterly results are not used. The cost of debt is an assumption, because Nvidia's interest expense is tiny and its debt is small. Non-marketable equity securities of $22,251 million are not added separately in the bridge. Other income in fiscal 2026 includes $8,918 million of gains on non-marketable and publicly held equity securities, which lift net income but do not enter free cash flow through operating income. No language model was trained or used. Nothing here is investment advice, and nothing here promises a return.</p>
+</div>
+
+<h2>How to run it</h2>
+<p>Install the packages in <code>requirements.txt</code>, then run <code>python3 scripts/build_data.py</code>, <code>python3 scripts/make_charts.py</code>, and <code>python3 scripts/build_excel.py</code>, then run notebooks 01 to 06 in order. The Excel model is <code>model/nvidia_dcf.xlsx</code>. Change a blue input cell on the Inputs sheet and watch the DCF sheet move. The Checks sheet must read 0 on every line.</p>
+<p>Sources: Nvidia 10-K filings for fiscal 2022 to 2026, SEC EDGAR company facts CIK 1045810, US Treasury daily par yield curve, Finnhub and MarketBeat for the November 25, 2026 close, stockanalysis.com for the 5 year beta. Full detail is in <code>PROVENANCE.md</code> and <code>BUILD_REPORT.md</code>.</p>
+</body>
+</html>

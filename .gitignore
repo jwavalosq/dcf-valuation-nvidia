@@ -1,0 +1,8 @@
+*.db
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+data/raw/*.htm
+data/raw/*.json
+.DS_Store

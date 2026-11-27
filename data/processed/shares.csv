@@ -1,0 +1,6 @@
+fiscal_year,fiscal_year_end,weighted_avg_shares_basic,weighted_avg_shares_diluted,shares_outstanding_at_year_end,source,filing
+FY2022,2022-01-30,24960,25350,,"SEC EDGAR company facts, CIK 1045810; split adjusted, see PROVENANCE.md",10-K filed 2023-02-24
+FY2023,2023-01-29,24870,25070,24660,"SEC EDGAR company facts, CIK 1045810; FY2024 10-K cover",10-K filed 2024-02-21
+FY2024,2024-01-28,24690,24940,24640,"SEC EDGAR company facts, CIK 1045810; FY2024 10-K cover",10-K filed 2024-02-21
+FY2025,2025-01-26,24555,24804,24477,"SEC EDGAR company facts, CIK 1045810; FY2025 10-K cover",10-K filed 2025-02-26
+FY2026,2026-01-25,24359,24514,24304,"SEC EDGAR company facts, CIK 1045810; FY2026 10-K cover",10-K filed 2026-02-25

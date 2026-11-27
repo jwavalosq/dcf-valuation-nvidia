@@ -1,0 +1,6 @@
+fiscal_year,fiscal_year_end,cash_and_equivalents,marketable_securities,accounts_receivable_net,inventories,prepaid_expenses_and_other_current_assets,total_current_assets,property_and_equipment_net,total_assets,accounts_payable,accrued_and_other_current_liabilities,short_term_debt,total_current_liabilities,long_term_debt,long_term_operating_lease_liabilities,total_liabilities,total_shareholders_equity,source,filing
+FY2022,2022-01-30,1990,19218,4650,2605,366,28829,2778,44187,1783,2552,0,4335,10946,741,17575,26612,"SEC EDGAR company facts, CIK 1045810",10-K filed 2023-02-24
+FY2023,2023-01-29,3389,9907,3827,5159,791,23073,3807,41182,1193,4120,1250,6563,9703,902,19081,22101,"SEC EDGAR company facts, CIK 1045810",10-K filed 2024-02-21
+FY2024,2024-01-28,7280,18704,9999,5282,3080,44345,3914,65728,2699,6682,1250,10631,8459,1119,22750,42978,"SEC EDGAR company facts, CIK 1045810",10-K filed 2024-02-21
+FY2025,2025-01-26,8589,34621,23065,10080,3771,80126,6283,111601,6310,11737,0,18047,8463,1519,32274,79327,"SEC EDGAR company facts, CIK 1045810",10-K filed 2025-02-26
+FY2026,2026-01-25,10605,51951,38466,21403,3180,125605,10383,206803,9812,21352,999,32163,7469,2572,49510,157293,"SEC EDGAR company facts, CIK 1045810; FY2026 10-K balance sheet",10-K filed 2026-02-25
